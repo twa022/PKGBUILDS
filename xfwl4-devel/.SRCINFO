@@ -1,7 +1,7 @@
 pkgbase = xfwl4-devel
 	pkgdesc = Wayland compositor for xfce4 (development snapshot)
 	pkgver = 4.21.1
-	pkgrel = 1
+	pkgrel = 2
 	url = https://gitlab.xfce.org/xfce/xfwl4
 	arch = x86_64
 	arch = i686

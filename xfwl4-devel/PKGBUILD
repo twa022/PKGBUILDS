@@ -3,7 +3,7 @@
 _pkgname=xfwl4
 pkgname=${_pkgname}-devel
 pkgver=4.21.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Wayland compositor for xfce4 (development snapshot)"
 arch=('x86_64' 'i686' 'armv7h' 'aarch64')
 url="https://gitlab.xfce.org/xfce/xfwl4"
@@ -30,4 +30,7 @@ build() {
 
 package() {
   meson install -C build --destdir "$pkgdir"
+  # Make it easier to differentiate the xfwl4 session from the 
+  # xfce4 4.20 on labwc session (This shouldn't be necessary after 4.22)
+  sed -i 's:(Wayland):(xfwl4):' "$pkgdir"/usr/share/wayland-sessions/xfwl4.desktop
 }
