@@ -1,0 +1,23 @@
+pkgbase = xfdashboard
+	pkgdesc = Maybe a Gnome shell like dashboard for Xfce
+	pkgver = 1.89.0
+	pkgrel = 1
+	url = https://docs.xfce.org/apps/xfdashboard/start
+	arch = x86_64
+	license = GPL-2.0-or-later
+	makedepends = git
+	makedepends = glib2-devel
+	makedepends = xfce4-dev-tools
+	makedepends = meson
+	depends = gtk4
+	depends = garcon
+	depends = libxfce4util
+	depends = xfconf
+	depends = libxext
+	depends = libxinerama
+	depends = libxcomposite
+	depends = libxdamage
+	source = git+https://gitlab.xfce.org/apps/xfdashboard.git#tag=1.89.0
+	sha256sums = 575174955e5c9ded8ad5a27e4b2d4bb667dabf6ff1041b405ebeca5bf9ea8ddc
+
+pkgname = xfdashboard
