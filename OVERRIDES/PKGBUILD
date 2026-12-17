@@ -1,0 +1,26 @@
+# Maintainer: Robin Candau <antiz@archlinux.org>
+# Contributor: Andrey Vihrov <andrey.vihrov at gmail.com>
+
+pkgname=xfdashboard
+pkgver=1.89.0
+pkgrel=1
+pkgdesc="Maybe a Gnome shell like dashboard for Xfce"
+arch=('x86_64')
+url="https://docs.xfce.org/apps/xfdashboard/start"
+license=('GPL-2.0-or-later')
+depends=('gtk4' 'garcon' 'libxfce4util' 'xfconf' 'libxext' 'libxinerama' 'libxcomposite' 'libxdamage')
+makedepends=('git' 'glib2-devel' 'xfce4-dev-tools' 'meson')
+source=("git+https://gitlab.xfce.org/apps/xfdashboard.git#tag=$pkgver")
+sha256sums=('575174955e5c9ded8ad5a27e4b2d4bb667dabf6ff1041b405ebeca5bf9ea8ddc')
+
+build() {
+  arch-meson $pkgname build \
+    --localstatedir=/var
+  meson compile -C build
+}
+
+package() {
+  meson install -C build --destdir "$pkgdir"
+}
+
+# vim:set ts=2 sw=2 et:
